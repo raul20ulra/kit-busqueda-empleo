@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de búsqueda de empleo</title>
+<link rel="stylesheet" href="tablero.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Tablero de empleo</h1>
+    <p class="sub" id="fuente">Cargando…</p>
+  </div>
+  <div class="acciones">
+    <label class="btn">Importar JSON<input type="file" id="importar" accept="application/json" hidden></label>
+    <button class="btn" id="exportar" type="button">Exportar JSON</button>
+  </div>
+</header>
+
+<p class="aviso" id="aviso-demo" hidden><strong>Demostración:</strong> datos ficticios de ejemplo. Crea <code>datos/vacantes.js</code> o importa tu archivo para usar los tuyos.</p>
+
+<section class="metricas" id="metricas" aria-label="Resumen"></section>
+
+<details class="rutina" id="rutina">
+  <summary>Rutina de hoy <span id="rutina-progreso"></span></summary>
+  <ol id="rutina-lista"></ol>
+  <p class="nota">Método: llegar en las primeras 24 h y escribir a quien contrata, con un correo corto escrito por ti. Pocos y buenos, con un recordatorio al día siguiente. Nada se envía sin revisarlo.</p>
+</details>
+
+<section class="filtros" aria-label="Filtros">
+  <div class="chips" id="chips-tipo" role="group" aria-label="Tipo"></div>
+  <label class="check"><input type="checkbox" id="solo-frescas"> Solo de menos de 48 h</label>
+  <label class="check"><input type="checkbox" id="solo-pendientes"> Solo con algo pendiente</label>
+  <input type="search" id="buscar" placeholder="Buscar empresa o puesto" aria-label="Buscar">
+</section>
+
+<main class="tablero" id="tablero" aria-label="Columnas por estado"></main>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo">
+  <form method="dialog" class="ficha">
+    <header>
+      <div>
+        <h2 id="ficha-titulo"></h2>
+        <p class="sub" id="ficha-empresa"></p>
+      </div>
+      <button class="cerrar" value="cerrar" aria-label="Cerrar">×</button>
+    </header>
+    <dl class="datos" id="ficha-datos"></dl>
+    <div class="fila">
+      <label>Estado <select id="ficha-estado"></select></label>
+      <label>Enviada <input type="date" id="ficha-enviada"></label>
+    </div>
+    <label class="bloque">Asunto <input type="text" id="ficha-asunto"></label>
+    <label class="bloque">Borrador del correo <span class="contador" id="ficha-lineas"></span>
+      <textarea id="ficha-cuerpo" rows="9"></textarea>
+    </label>
+    <p class="nota">Reescríbelo a tu manera antes de enviarlo: que suene a ti. Lo que pone PENDIENTE hay que completarlo.</p>
+    <label class="bloque">Notas <textarea id="ficha-notas" rows="3"></textarea></label>
+    <div class="botones">
+      <button type="button" class="btn" id="copiar">Copiar correo</button>
+      <a class="btn" id="mailto" target="_blank" rel="noopener">Abrir en mi correo</a>
+      <a class="btn" id="abrir-oferta" target="_blank" rel="noopener">Ver oferta</a>
+      <button type="button" class="btn primario" id="marcar-enviada">La he enviado hoy</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="datos/vacantes.js"></script>
+<script src="datos/ejemplo.js"></script>
+<script src="tablero.js"></script>
+</body>
+</html>

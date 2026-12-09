@@ -1,2 +1,5 @@
 .DS_Store
 *.pdf
+
+# Datos reales del tablero (privados)
+tablero/datos/vacantes.js
