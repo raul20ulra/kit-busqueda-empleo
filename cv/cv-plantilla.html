@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV · plantilla</title>
+<style>
+  @page { size: A4; margin: 9mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; font-size: 8.9pt; line-height: 1.24; margin: 0; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: -0.3px; }
+  .rol { font-size: 11.5pt; color: #0b5cad; margin: 2px 0 6px; font-weight: 600; }
+  .contacto { font-size: 9.5pt; color: #333; }
+  .contacto span + span::before { content: "  ·  "; color: #999; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: #0b5cad; border-bottom: 1.5px solid #0b5cad; padding-bottom: 2px; margin: 7px 0 3px; }
+  p { margin: 0 0 4px; }
+  .puesto { margin-bottom: 4px; break-inside: avoid; }
+  .cab { display: flex; justify-content: space-between; gap: 10px; }
+  .cab b { font-size: 10.3pt; }
+  .fecha { color: #555; white-space: nowrap; font-size: 9.5pt; }
+  .emp { color: #444; font-style: italic; }
+  ul { margin: 2px 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  .hab b { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Nombre Apellido</h1>
+<p class="rol">Puesto objetivo · Tecnología 1 · Tecnología 2</p>
+<p class="contacto"><span>+00 000 000 000</span><span>correo@ejemplo.com</span><span>github.com/usuario</span><span>Ciudad</span><span>Permiso de trabajo</span></p>
+
+<h2>Perfil</h2>
+<p>Tres o cuatro líneas: qué sabes hacer, con qué y qué buscas. Solo datos reales.</p>
+
+<h2>Proyectos</h2>
+<div class="puesto">
+  <div class="cab"><b>Proyecto · qué es</b><span class="fecha">AAAA</span></div>
+  <ul><li>Stack, qué resuelve y una cifra comprobable (tests, usuarios, rendimiento).</li></ul>
+</div>
+
+<h2>Experiencia</h2>
+<div class="puesto">
+  <div class="cab"><b>Puesto</b><span class="fecha">mes AAAA – mes AAAA</span></div>
+  <div class="emp">Empresa</div>
+  <ul><li>Tarea o logro, con verbo de acción.</li></ul>
+</div>
+
+<h2>Formación</h2>
+<div class="puesto">
+  <div class="cab"><b>Título · <span class="emp">Centro</span></b><span class="fecha">AAAA – AAAA</span></div>
+</div>
+
+<h2>Habilidades</h2>
+<div class="dos hab">
+  <p><b>Grupo 1:</b> habilidad, habilidad, habilidad.</p>
+  <p><b>Idiomas:</b> idioma (nivel).</p>
+</div>
+
+</body>
+</html>
